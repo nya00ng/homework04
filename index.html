@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Excel Sheet Practice</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Excel Sheet Practice</h1>
+    </header>
+
+    <div class="controls">
+      <div class="cell-display">Cell: -</div>
+      <div class="control-buttons">
+        <button id="addRowBtn">행 추가</button>
+        <button id="delRowBtn">행 삭제</button>
+        <button id="addColBtn">열 추가</button>
+        <button id="delColBtn">열 삭제</button>
+        <button id="resetBtn">초기화</button>
+      </div>
+      <input type="file" id="excelImportInput" accept=".xlsx,.xls" style="display:none;">
+      <button id="excelImportBtn">Excel Import</button>
+      <button id="exportBtn">Excel Export</button>
+    </div>
+
+    <div id="sheet" class="sheet"><!-- Grid will be rendered here --></div>
+  </div>
+
+  <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+

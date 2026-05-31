@@ -1,0 +1,106 @@
+:root{
+  --bg: #f6f9fc;
+  --card: #ffffff;
+  --shadow: rgba(15, 23, 42, 0.08);
+  --border: #d9e8f2; /* blue-gray separators */
+  --header-bg: #eaf6ff; /* light sky */
+  --active-header: #0b5ed7; /* deep blue */
+  --active-header-text: #ffffff;
+  --cell-active-bg: #eef6ff;
+  --export: #16a34a; /* green */
+  --text: #0f172a;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: var(--bg);
+  color: var(--text);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+  padding:32px;
+  min-height:100vh;
+  overflow-y:auto;
+}
+.container{
+  width:min(1200px,100%);
+  max-width:1100px;
+  background:var(--card);
+  border-radius:12px;
+  box-shadow:0 12px 30px var(--shadow);
+  padding:20px 20px 24px 20px;
+}
+header h1{margin:0 0 12px 0;font-size:1.25rem}
+.controls{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.cell-display{font-weight:600;background:transparent;padding:6px 8px;border-radius:6px}
+.controls #exportBtn{background:var(--export);color:#fff;border:none;padding:8px 14px;border-radius:8px;cursor:pointer;font-weight:700}
+.controls #exportBtn:hover{filter:brightness(0.95)}
+.controls #exportBtn:active{transform:translateY(1px)}
+.controls #excelImportBtn{background:var(--export);color:#fff;border:none;padding:8px 14px;border-radius:8px;cursor:pointer;font-weight:700}
+.controls #excelImportBtn:hover{filter:brightness(0.95)}
+.controls #excelImportBtn:active{transform:translateY(1px)}
+.sheet{
+  min-height:420px;
+  border-radius:8px;
+  background:var(--card);
+  padding:12px;
+  border:1px solid rgba(13,39,76,0.04);
+  overflow:auto;
+}
+
+/* Control buttons group styling */
+.control-buttons{display:flex;gap:8px;margin-right:8px}
+.control-buttons button{
+  background:#fff;border:1px solid rgba(15,23,42,0.06);padding:6px 10px;border-radius:8px;cursor:pointer;font-weight:600;color:var(--text);
+  box-shadow:0 6px 16px rgba(15,23,42,0.04);
+}
+.control-buttons button:hover{transform:translateY(-1px);filter:brightness(0.98)}
+.control-buttons button:active{transform:translateY(1px)}
+.control-buttons #addRowBtn, .control-buttons #addColBtn{border-color:rgba(11,94,215,0.12);color:var(--active-header)}
+.control-buttons #delRowBtn, .control-buttons #delColBtn{border-color:rgba(220,38,38,0.12);color:#dc2626}
+.control-buttons #resetBtn{border-color:rgba(107,114,128,0.12);color:#6b7280}
+
+/* Grid styles for the sheet */
+.sheet-grid{
+  display:grid;
+  grid-template-columns:64px repeat(9, minmax(100px,1fr));
+  grid-auto-rows:44px;
+  gap:1px; /* grid lines */
+  background:var(--border);
+  border-radius:6px;
+  overflow:hidden;
+}
+.sheet-grid > div{background:var(--card);display:flex;align-items:center;justify-content:center;font-size:0.95rem;padding:0 8px}
+.corner{background:var(--header-bg);font-weight:700}
+.col-header{font-weight:700;background:var(--header-bg)}
+.row-header{background:var(--header-bg)}
+.cell-wrapper{padding:4px;background:var(--card);display:flex;align-items:center;justify-content:center}
+.cell-input{width:100%;height:100%;border:0;padding:6px;text-align:center;outline:none;font-size:0.95rem;background:transparent}
+
+/* Active cell (selected) */
+.cell-wrapper.active-cell{position:relative;border-radius:4px;border:1px solid var(--active-header);background:var(--cell-active-bg);box-shadow:0 2px 6px rgba(11,94,215,0.06)}
+
+/* small blue handle at bottom-right of active cell */
+.cell-wrapper.active-cell::after{
+  content: '';
+  position: absolute;
+  width:5px;
+  height:5px;
+  background:var(--active-header);
+  opacity:0.65;
+  border-radius:50%;
+  right:6px;
+  bottom:6px;
+  box-shadow:0 1px 2px rgba(11,94,215,0.12);
+}
+
+/* Header active state */
+.col-header.active-header, .row-header.active-header{background:var(--active-header);color:var(--active-header-text);font-weight:700}
+
+/* Input focus improves visibility */
+.cell-input:focus{outline:none}
+
+
